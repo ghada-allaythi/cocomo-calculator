@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>COCOMO Calculator</title>
+
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/mobile.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">COCOMO Calculator</a>
+        <ul class="navlist">
+            <li><a href="#Home" class="active">Home</a></li>
+            <li><a href="#Count-Total">Count-Total</a></li>
+            <li><a href="#Function-Point">Function Point</a></li>
+            <li><a href="#Line-Of-Code">Line Of Code</a></li>
+            <li><a href="#Effort-and-Duration">Effort and Duration</a></li>
+        </ul>
+    </header>
+
+    <section class="hero" id="Home">
+        <div class="hero-text">
+            <h5>Summer 2024</h5>
+            <h4>Presented to Dr. Morshed</h4>
+            <h1>Software Economics Project</h1>
+            <p>COCOMO is one of the most generally used software estimation models in the world, that helps predict the effort and cost for a software development project.</p>
+            <a href="#Count-Total">Start Calculating</a>
+        </div>
+        <div class="hero-img">
+            <h3>Done by</h3>
+            <div class="image-container">
+                <img src="img/rafallogo.jpg" alt="Rafal Logo">
+                <div class="overlay">
+                    <div class="text">Rafal Fakeera<br>IT student, interested in AI and Web Development</div>
+                </div>
+            </div>
+            <div class="image-container">
+                <img src="img/ghadalogo.jpg" alt="Ghada Logo">
+                <div class="overlay">
+                    <div class="text">Ghada Allaythi<br>IT graduate, interested in GRC and Project Management</div>
+                </div>
+            </div>
+        </div> 
+    </section>
+
+    <div class="scroll-down">
+        <a href="#"><i class="ri-arrow-up-s-fill"></i></a>
+    </div>
+
+    <section id="Count-Total">
+    <div class="container">
+       
+        <div class="form-container">
+            <h1>Step One: Count-Total</h1>
+            <div class="form-group">
+                <label for="userInputs" class="form-label">User Inputs</label>
+                <input type="text" id="userInputs" class="form-input" placeholder="Enter the number of user inputs">
+                <div class="error"></div>
+            </div>
+            <div class="form-group">
+                <label for="userOutputs" class="form-label">User Outputs</label>
+                <input type="text" id="userOutputs" class="form-input" placeholder="Enter the number of user outputs">
+                <div class="error"></div>
+            </div>
+            <div class="form-group">
+                <label for="userInquiries" class="form-label">User Inquiries</label>
+                <input type="text" id="userInquiries" class="form-input" placeholder="Enter the number of user inquiries">
+                <div class="error"></div>
+            </div>
+            <div class="form-group">
+                <label for="files" class="form-label">Number of Files</label>
+                <input type="text" id="files" class="form-input" placeholder="Enter the number of files">
+                <div class="error"></div>
+            </div>
+            <div class="form-group">
+                <label for="interfaces" class="form-label">External Interfaces</label>
+                <input type="text" id="interfaces" class="form-input" placeholder="Enter the number of interfaces">
+                <div class="error"></div>
+            </div>
+
+            <div class="form-group">
+                <div class="radio-group">
+                    <input type="radio" id="simple" name="factor" value="simple" checked>
+                    <label for="simple">Simple</label>
+
+                    <input type="radio" id="average" name="factor" value="average">
+                    <label for="average">Average</label>
+
+                    <input type="radio" id="complex" name="factor" value="complex">
+                    <label for="complex">Complex</label>
+                </div>
+            </div>
+          
+            <button class="button" id="calculate-button">Calculate</button>
+        </div>
+        <div class="result-container">
+            <h1 class="result-heading">COCOMO</h1>
+            <p class="result-info">Developed by Barry Boehm, it's a key tool for predicting project effort, schedule, and costs.
+            </p>
+            <div class="result-box">
+                <h2 class="result-text">Total</h2>
+                <p id="result-details" class="result-value">0.00</p>
+            </div>
+            <p class="result-note">Fill out the form and click "Calculate" to see your results displayed here.</p>
+        </div>  
+     
+    </div>
+   </section>
+  
+
+<form name="calculateForm">
+  <section id="Function-Point">
+
+    <div class="cwf-container">
+        <h1>Step Two: Function Point</h1>
+        <div class="headerfp"><p>Click on the question to view the options and choose one</p></div>
+        <div class="cwf">
+            <div class="question">
+                <h3>1. Does the system require reliable backup and recovery?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q1no-influence" name="Q1Field" value="0" checked>
+                    <label for="Q1no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q1incidental" name="Q1Field" value="1">
+                    <label for="Q1incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q1moderate" name="Q1Field" value="2">
+                    <label for="Q1moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q1average" name="Q1Field" value="3">
+                    <label for="Q1average">3 = Average</label>
+                    
+                    <input type="radio" id="Q1significant" name="Q1Field" value="4">
+                    <label for="Q1significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q1essential" name="Q1Field" value="5">
+                    <label for="Q1essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>2. Are data communications required?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q2no-influence" name="Q2Field" value="0" checked>
+                    <label for="Q2no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q2incidental" name="Q2Field" value="1">
+                    <label for="Q2incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q2moderate" name="Q2Field" value="2">
+                    <label for="Q2moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q2average" name="Q2Field" value="3">
+                    <label for="Q2average">3 = Average</label>
+                    
+                    <input type="radio" id="Q2significant" name="Q2Field" value="4">
+                    <label for="Q2significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q2essential" name="Q2Field" value="5">
+                    <label for="Q2essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>3. Are there distributed processing functions?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q3no-influence" name="Q3Field" value="0" checked>
+                    <label for="Q3no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q3incidental" name="Q3Field" value="1">
+                    <label for="Q3incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q3moderate" name="Q3Field" value="2">
+                    <label for="Q3moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q3average" name="Q3Field" value="3">
+                    <label for="Q3average">3 = Average</label>
+                    
+                    <input type="radio" id="Q3significant" name="Q3Field" value="4">
+                    <label for="Q3significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q3essential" name="Q3Field" value="5">
+                    <label for="Q3essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cwf">
+            <div class="question">
+                <h3>4. Is performance critical?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q4no-influence" name="Q4Field" value="0" checked>
+                    <label for="Q4no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q4incidental" name="Q4Field" value="1">
+                    <label for="Q4incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q4moderate" name="Q4Field" value="2">
+                    <label for="Q4moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q4average" name="Q4Field" value="3">
+                    <label for="Q4average">3 = Average</label>
+                    
+                    <input type="radio" id="Q4significant" name="Q4Field" value="4">
+                    <label for="Q4significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q4essential" name="Q4Field" value="5">
+                    <label for="Q4essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>5. Will the system run in an existing, heavily utilized operational environment?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q5no-influence" name="Q5Field" value="0" checked>
+                    <label for="Q5no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q5incidental" name="Q5Field" value="1">
+                    <label for="Q5incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q5moderate" name="Q5Field" value="2">
+                    <label for="Q5moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q5average" name="Q5Field" value="3">
+                    <label for="Q5average">3 = Average</label>
+                    
+                    <input type="radio" id="Q5significant" name="Q5Field" value="4">
+                    <label for="Q5significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q5essential" name="Q5Field" value="5">
+                    <label for="Q5essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>6. Does the system require on-line data entry?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q6no-influence" name="Q6Field" value="0" checked>
+                    <label for="Q6no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q6incidental" name="Q6Field" value="1">
+                    <label for="Q6incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q6moderate" name="Q6Field" value="2">
+                    <label for="Q6moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q6average" name="Q6Field" value="3">
+                    <label for="Q6average">3 = Average</label>
+                    
+                    <input type="radio" id="Q6significant" name="Q6Field" value="4">
+                    <label for="Q6significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q6essential" name="Q6Field" value="5">
+                    <label for="Q6essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>7. Does the on-line data entry require the input transaction to be built over multiple screens or operations?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q7no-influence" name="Q7Field" value="0" checked>
+                    <label for="Q7no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q7incidental" name="Q7Field" value="1">
+                    <label for="Q7incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q7moderate" name="Q7Field" value="2">
+                    <label for="Q7moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q7average" name="Q7Field" value="3">
+                    <label for="Q7average">3 = Average</label>
+                    
+                    <input type="radio" id="Q7significant" name="Q7Field" value="4">
+                    <label for="Q7significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q7essential" name="Q7Field" value="5">
+                    <label for="Q7essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>8. Are the master files updated on-line?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q8no-influence" name="Q8Field" value="0" checked>
+                    <label for="Q8no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q8incidental" name="Q8Field" value="1">
+                    <label for="Q8incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q8moderate" name="Q8Field" value="2">
+                    <label for="Q8moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q8average" name="Q8Field" value="3">
+                    <label for="Q8average">3 = Average</label>
+                    
+                    <input type="radio" id="Q8significant" name="Q8Field" value="4">
+                    <label for="Q8significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q8essential" name="Q8Field" value="5">
+                    <label for="Q8essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>9. Are the inputs, outputs, files, or inquiries complex?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q9no-influence" name="Q9Field" value="0" checked>
+                    <label for="Q9no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q9incidental" name="Q9Field" value="1">
+                    <label for="Q9incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q9moderate" name="Q9Field" value="2">
+                    <label for="Q9moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q9average" name="Q9Field" value="3">
+                    <label for="Q9average">3 = Average</label>
+                    
+                    <input type="radio" id="Q9significant" name="Q9Field" value="4">
+                    <label for="Q9significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q9essential" name="Q9Field" value="5">
+                    <label for="Q9essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>10. Is the internal processing complex?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q10no-influence" name="Q10Field" value="0" checked>
+                    <label for="Q10no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q10incidental" name="Q10Field" value="1">
+                    <label for="Q10incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q10moderate" name="Q10Field" value="2">
+                    <label for="Q10moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q10average" name="Q10Field" value="3">
+                    <label for="Q10average">3 = Average</label>
+                    
+                    <input type="radio" id="Q10significant" name="Q10Field" value="4">
+                    <label for="Q10significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q10essential" name="Q10Field" value="5">
+                    <label for="Q10essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>11. Is the code designed to be reusable?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q11no-influence" name="Q11Field" value="0" checked>
+                    <label for="Q11no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q11incidental" name="Q11Field" value="1">
+                    <label for="Q11incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q11moderate" name="Q11Field" value="2">
+                    <label for="Q11moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q11average" name="Q11Field" value="3">
+                    <label for="Q11average">3 = Average</label>
+                    
+                    <input type="radio" id="Q11significant" name="Q11Field" value="4">
+                    <label for="Q11significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q11essential" name="Q11Field" value="5">
+                    <label for="Q11essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>12. Are conversion and installation included in the design?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q12no-influence" name="Q12Field" value="0" checked>
+                    <label for="Q12no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q12incidental" name="Q12Field" value="1">
+                    <label for="Q12incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q12moderate" name="Q12Field" value="2">
+                    <label for="Q12moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q12average" name="Q12Field" value="3">
+                    <label for="Q12average">3 = Average</label>
+                    
+                    <input type="radio" id="Q12significant" name="Q12Field" value="4">
+                    <label for="Q12significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q12essential" name="Q12Field" value="5">
+                    <label for="Q12essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>13. Is the system designed for multiple installations in different organizations?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q13no-influence" name="Q13Field" value="0" checked>
+                    <label for="Q13no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q13incidental" name="Q13Field" value="1">
+                    <label for="Q13incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q13moderate" name="Q13Field" value="2">
+                    <label for="Q13moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q13average" name="Q13Field" value="3">
+                    <label for="Q13average">3 = Average</label>
+                    
+                    <input type="radio" id="Q13significant" name="Q13Field" value="4">
+                    <label for="Q13significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q13essential" name="Q13Field" value="5">
+                    <label for="Q13essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cwf">
+            <div class="question">
+                <h3>14. Is the application designed to facilitate change and ease of use by the user?</h3>
+            </div>
+            <div class="answer">
+                <div class="radio-group">
+                    <input type="radio" id="Q14no-influence" name="Q14Field" value="0" checked>
+                    <label for="Q14no-influence">0 = No influence</label>
+                    
+                    <input type="radio" id="Q14incidental" name="Q14Field" value="1">
+                    <label for="Q14incidental">1 = Incidental</label>
+                    
+                    <input type="radio" id="Q14moderate" name="Q14Field" value="2">
+                    <label for="Q14moderate">2 = Moderate</label>
+                    
+                    <input type="radio" id="Q14average" name="Q14Field" value="3">
+                    <label for="Q14average">3 = Average</label>
+                    
+                    <input type="radio" id="Q14significant" name="Q14Field" value="4">
+                    <label for="Q14significant">4 = Significant</label>
+                    
+                    <input type="radio" id="Q14essential" name="Q14Field" value="5">
+                    <label for="Q14essential">5 = Essential</label>
+                </div>
+            </div>
+        </div>
+        <div class="FPresult-container">
+            <div class="FPresult-boxes">
+            <div class="FPresult-box">
+                <h2 class="FPresult-text">Total Of Weighting Factor</h2>
+                <p class="FPresult-value" id="TW-details">0.00</p>
+            </div>
+            <div class="FPresult-box2">
+                <h2 class="FPresult-text2">Function Points</h2>
+                <p class="FPresult-value2" id="FP-details">0.00</p>
+            </div>
+        </div>  
+            <buttonP2 class="button" id="Total-Weighting">Calculate</buttonP2>
+            <div class="cwferror" id="cwferror"></div>
+            <p class="FPresult-note">Fill out the form and click "Calculate" to see your results displayed here.</p>
+        </div>  
+    </div>                               
+    </section> 
+</form>
+
+<section id="Line-Of-Code">
+        <div class="LOCcontainer">  
+            <div class="LOCresult-container">
+                <h1 class="LOCresult-heading">Step Three: Line Of Code</h1>
+                <p class="LOCresult-info">Choose a programming language that you will
+                 use when developing the software project</p>
+
+                 <div class="LOCform-group">
+                    <div class="LOCradio-group">
+                        <input type="radio" id="Assembly Language" name="Languagefactor" value="320" checked>
+                        <label for="Assembly Language">Assembly Language</label>
+    
+                        <input type="radio" id="C" name="Languagefactor" value="128">
+                        <label for="C">C</label>
+    
+                        <input type="radio" id="COBOL" name="Languagefactor" value="105">
+                        <label for="COBOL">COBOL</label>
+
+                        <input type="radio" id="Fortran" name="Languagefactor" value="105">
+                        <label for="Fortran">Fortran</label>
+
+                        <input type="radio" id="Pascal" name="Languagefactor" value="90">
+                        <label for="Pascal">Pascal</label>
+
+                        <input type="radio" id="Ada" name="Languagefactor" value="70">
+                        <label for="Ada" >Ada</label>
+
+                        <input type="radio" id="Object-Oriented Language" name="Languagefactor" value="30">
+                        <label for="Object-Oriented Language">Object-Oriented Language</label>
+
+                        <input type="radio" id="Spreadsheets" name="Languagefactor" value="6">
+                        <label for="Spreadsheets">Spreadsheets</label>
+                        
+                        <input type="radio" id="Fourth Generation Language(4GLs)" name="Languagefactor" value="20">
+                        <label for="Fourth Generation Language(4GLs)" >Fourth Generation Language (4GLs)</label>
+
+                        <input type="radio" id="Code Generators" name="Languagefactor" value="15">
+                        <label for="Code Generators">Code Generators</label>
+
+                        <input type="radio" id="Graphical Languages (icons)" name="Languagefactor" value="4">
+                        <label for="Graphical Languages (icons)"> Graphical Languages (icons)</label>
+                    </div>
+                </div>
+                
+                <div class="LOCresult-box">
+                    <h2 class="LOCresult-text">LOC/FP</h2>
+                    <p class="LOCresult-value" id="LOC-details">0.00</p>
+                </div>
+                <LOCbutton class="calculateLOC-button" id="CalculateLOC">Calculate</LOCbutton>
+                <div class="LOCerror" id="LOCerror"></div>
+                <p class="LOCresult-note">Click "Calculate" to see your results displayed here.</p>
+            </div>
+        </div>  
+    </section>
+
+    <section id="Effort-and-Duration">
+        <div class="EDcontainer">
+            <div class="EDresult-container">
+                <h1 class="EDresult-heading">Step Four: Effort And Duration</h1>
+                <p class="EDresult-info">Select the complexity of the software project</p>
+            
+                <div class="EDform-group">
+                    <div class="EDradio-group">
+                    <input type="radio" id="Organic" name="EDfactor" value="Organic" checked>
+                    <label for="Organic">Organic</label>
+
+                    <input type="radio" id="Semi-detached" name="EDfactor" value="Semi-detached">
+                    <label for="Semi-detached">Semi-detached</label>
+
+                    <input type="radio" id="Embedded" name="EDfactor" value="Embedded">
+                    <label for="Embedded">Embedded</label>
+                </div>
+                        <div class="EDresult-boxes">
+                        <div class="EDresult-box">
+                            <h2 class="EDresult-text">Effort</h2>
+                            <p class="EDresult-value" id="Eff-details">0.00</p>
+                        </div>
+                        <div class="EDresult-box2">
+                            <h2 class="EDresult-text2">Duration</h2>
+                            <p class="EDresult-value2" id="Du-details">0.00</p>
+                        </div>
+                    </div>  
+                    <EDbutton class="calculateED-button" id="CalculateED">Calculate</EDbutton>
+                    <div class="EDerror" id="EDerror"></div>
+                    <p class="EDresult-note">Click "Calculate" to see your results displayed here.</p>
+                </div>
+
+            </div> 
+        </div>
+    </section>
+
+    <div class="clearAll">
+    <clearbutton class="button" id="clear-button">Clear All</clearbutton>
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

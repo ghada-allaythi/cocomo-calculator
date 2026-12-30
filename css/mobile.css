@@ -1,0 +1,36 @@
+/* Small screens: the original layout is fixed at 1200px wide */
+html { overflow-x: hidden; }
+.container, .cwf-container, .LOCcontainer, .EDcontainer { width: min(1200px, calc(100% - 32px)); }
+.cwf { width: 100%; }
+.clearAll { padding-bottom: 60px; }
+
+@media (max-width: 1000px) {
+    body { margin-bottom: 0; }
+    header { position: static; flex-direction: column; gap: 14px; padding: 24px 16px 0; }
+    .navlist { flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+    .navlist a { margin-left: 0; font-size: 14px; }
+    .hero { flex-direction: column; justify-content: center; text-align: center; padding: 48px 20px; min-height: 0; gap: 3rem; }
+    .hero-text h1 { font-size: clamp(38px, 10vw, 60px); margin-bottom: 24px; }
+    .hero-text h5 { margin-bottom: 20px; }
+}
+
+@media (max-width: 700px) {
+    .hero-img img { width: 130px; }
+    .text { font-size: 11px; }
+    .container, .cwf-container, .LOCcontainer, .EDcontainer { padding: 12px; }
+    .form-container, .result-container { flex-basis: 100%; }
+    h1 { font-size: 24px; }
+    .result-heading { font-size: 44px; margin-top: 20px; }
+    .result-info { margin-bottom: 30px; }
+    .result-note, .FPresult-note, .LOCresult-note, .EDresult-note { margin-top: 30px; }
+    .radio-group { flex-wrap: wrap; }
+    .question h3 { font-size: 16px; }
+    .cwf.active .answer { max-height: 400px; }
+    .FPresult-boxes, .EDresult-boxes { gap: 10px; margin-bottom: 30px; }
+    .FPresult-box, .FPresult-box2, .EDresult-box, .EDresult-box2 { padding: 14px 8px; align-self: stretch; }
+    .FPresult-text, .FPresult-text2, .EDresult-text, .EDresult-text2 { font-size: 14px; margin-bottom: 10px; }
+    .FPresult-value, .FPresult-value2, .EDresult-value, .EDresult-value2 { font-size: 28px; }
+    .LOCradio-group, .EDradio-group { justify-content: center; padding: 24px 0; }
+    .LOCresult-box { width: 100%; max-width: 250px; }
+    .LOCresult-value { font-size: 34px; }
+}
